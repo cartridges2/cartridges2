@@ -245,6 +245,8 @@ test_plan:
 
 agent_communication:
   - agent: "main"
-    message: "Создано полнофункциональное PWA приложение голосового гида с архитектурой на основе функций. Реализованы все основные компоненты: карта OpenStreetMap, геолокация, RAG через Emergent LLM, Web Speech API, PWA функционал и Telegram интеграция. Требуется тестирование backend API и frontend функционала."
+    message: "Создано полнофункциональное PWA приложение голосового гида с архитектурой на основе функций. Реализованы все основные компоненты: карта OpenStreetMap, геолокация, RAG через Emergent LLM, Web Speech API, PWA функционал и Telegram интеграция. Backend тестирование завершено успешно (9/9 тестов пройдено). Готов к автоматическому тестированию frontend."
+  - agent: "testing"
+    message: "Backend протестирован успешно: все API эндпоинты работают, RAG-система с Emergent LLM отвечает на русском, база данных с достопримечательностями Ульяновска функционирует корректно, геолокация и расчет расстояний точные."
   - agent: "testing"
     message: "✅ BACKEND TESTING COMPLETED: All 9 backend API endpoints tested successfully (100% pass rate). Key findings: 1) Emergent LLM integration working with Russian responses, 2) MongoDB with 5 Ulyanovsk attractions functioning correctly, 3) Distance calculations accurate using Haversine formula, 4) Fixed MongoDB ObjectId serialization issue in proximity-check endpoint, 5) All configuration endpoints (map, speech, telegram, functions) working properly. Backend is fully functional and ready for production."
