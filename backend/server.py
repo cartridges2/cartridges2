@@ -265,8 +265,10 @@ async def check_proximity(user_position: UserPosition):
         )
         
         if distance <= attraction["proximity_radius"]:
+            # Remove MongoDB _id field to avoid serialization issues
+            attraction_data = {k: v for k, v in attraction.items() if k != "_id"}
             nearby_attractions.append({
-                **attraction,
+                **attraction_data,
                 "distance": round(distance, 2)
             })
     
