@@ -116,6 +116,9 @@ backend:
       - working: true
         agent: "main"
         comment: "Создан полный FastAPI backend с эндпоинтами для достопримечательностей, геолокации, RAG и Telegram интеграции"
+      - working: true
+        agent: "testing"
+        comment: "✅ TESTED: All 9 FastAPI endpoints working correctly: /health, /attractions, /attractions/{id}, /proximity-check, /rag-query, /map-config, /speech-config, /telegram-launch, /functions-info. Server responds properly with CORS enabled and JSON serialization fixed."
 
   - task: "Emergent LLM интеграция для RAG"
     implemented: true
