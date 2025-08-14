@@ -240,13 +240,13 @@ async def health_check():
 @app.get("/api/attractions", response_model=List[Attraction])
 async def get_attractions():
     """Get all attractions"""
-    attractions = await db.attractions.find({}).to_list(length=None)
+    attractions = await db.attractions.find({}, {"_id": 0}).to_list(length=None)
     return attractions
 
 @app.get("/api/attractions/{attraction_id}", response_model=Attraction)
 async def get_attraction(attraction_id: str):
     """Get specific attraction by ID"""
-    attraction = await db.attractions.find_one({"id": attraction_id})
+    attraction = await db.attractions.find_one({"id": attraction_id}, {"_id": 0})
     if not attraction:
         raise HTTPException(status_code=404, detail="Attraction not found")
     return attraction
