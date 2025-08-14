@@ -255,7 +255,7 @@ async def get_attraction(attraction_id: str):
 async def check_proximity(user_position: UserPosition):
     """Check which attractions are nearby"""
     geo_func = get_geolocation_function()
-    attractions = await db.attractions.find({}).to_list(length=None)
+    attractions = await db.attractions.find({}, {"_id": 0}).to_list(length=None)
     
     nearby_attractions = []
     for attraction in attractions:
@@ -265,10 +265,8 @@ async def check_proximity(user_position: UserPosition):
         )
         
         if distance <= attraction["proximity_radius"]:
-            # Remove MongoDB _id field to avoid serialization issues
-            attraction_data = {k: v for k, v in attraction.items() if k != "_id"}
             nearby_attractions.append({
-                **attraction_data,
+                **attraction,
                 "distance": round(distance, 2)
             })
     
