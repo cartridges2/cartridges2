@@ -123,11 +123,14 @@ backend:
     file: "/app/backend/server.py"
     stuck_count: 0
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
       - working: true
         agent: "main"
         comment: "Интегрирована emergentintegrations библиотека с универсальным ключом для RAG-ответов"
+      - working: true
+        agent: "testing"
+        comment: "✅ TESTED: Emergent LLM integration working correctly. RAG queries return valid Russian responses (405-643 chars). Context-aware responses work properly with attraction data. API key authentication successful."
 
   - task: "База данных достопримечательностей Ульяновска"
     implemented: true
@@ -135,11 +138,14 @@ backend:
     file: "/app/backend/server.py"
     stuck_count: 0
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
       - working: true
         agent: "main"
         comment: "Создана тестовая база с 5 достопримечательностями Ульяновска с координатами и описаниями"
+      - working: true
+        agent: "testing"
+        comment: "✅ TESTED: MongoDB database working correctly with 5 Ulyanovsk attractions. All attractions have valid data structure, coordinates, and required fields. Distance calculations accurate (0.0m for exact center, 44.82m for nearby attractions). Fixed MongoDB ObjectId serialization issue."
 
 frontend:
   - task: "React приложение с картой OpenStreetMap"
