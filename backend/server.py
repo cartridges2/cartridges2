@@ -285,7 +285,7 @@ async def rag_query(query: RAGQuery):
     # Get context from nearby attractions if provided
     context = ""
     if query.context_attractions:
-        attractions = await db.attractions.find({"id": {"$in": query.context_attractions}}).to_list(length=None)
+        attractions = await db.attractions.find({"id": {"$in": query.context_attractions}}, {"_id": 0}).to_list(length=None)
         context = " ".join([f"{attr['name']}: {attr['description']}" for attr in attractions])
     
     response = await get_rag_function(query.question, query.session_id, context)
