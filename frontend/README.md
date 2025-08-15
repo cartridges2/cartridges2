@@ -64,6 +64,7 @@ This section has moved here: [https://facebook.github.io/create-react-app/docs/a
 ### Deployment
 
 This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+React не поддерживается https://react.dev/blog/2025/02/14/sunsetting-create-react-app
 
 ### `npm run build` fails to minify
 
